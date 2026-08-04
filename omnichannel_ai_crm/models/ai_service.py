@@ -74,11 +74,24 @@ class OmnichannelAiService(models.AbstractModel):
         return "\n".join(text_parts).strip() or None
 
     def _build_history(self, conversation):
-        messages = conversation.message_ids.sorted("create_date")[-HISTORY_LIMIT:]
+        """Arma el historial para la IA. Si la conversación fue fusionada con
+        otras del mismo contacto (otro canal), combina los mensajes de todas
+        para que la IA tenga memoria de lo hablado en cualquier canal."""
+        conversations = conversation._context_conversations()
+        multi_channel = len(conversations) > 1
+
+        messages = self.env["social.message"].search(
+            [("conversation_id", "in", conversations.ids)],
+            order="create_date desc",
+            limit=HISTORY_LIMIT,
+        )
+        messages = messages.sorted("create_date")
+
         history = []
         for msg in messages:
             role = "assistant" if msg.direction == "out" else "user"
-            history.append({"role": role, "content": msg.body})
-        if not history or history[-1]["role"] != "user":
-            return history
+            body = msg.body
+            if multi_channel and role == "user":
+                body = f"[{msg.conversation_id.channel_id.name}] {body}"
+            history.append({"role": role, "content": body})
         return history

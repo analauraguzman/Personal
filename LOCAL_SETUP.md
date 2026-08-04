@@ -2,6 +2,10 @@
 
 Requisitos: [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado.
 
+Por defecto levanta **Odoo 18.0**. Si prefieres probar en 19.0, cambia
+`FROM odoo:18.0` por `FROM odoo:19.0` en `Dockerfile` antes del paso 2 — el
+módulo es compatible con ambas versiones.
+
 ## 1. Clonar y entrar al repo
 
 ```bash
@@ -50,6 +54,18 @@ env.cr.commit()
 
 Esto crea la conversación, el lead en el CRM, y (si ya cargaste la API key)
 dispara la respuesta de la IA — visible en **Omnicanal IA > Conversaciones**.
+
+Para probar la fusión (mismo cliente, dos canales), crea un segundo canal y
+simula otro mensaje con un `external_user_id` distinto:
+
+```python
+channel2 = env["social.channel"].search([("id", "!=", channel.id)], limit=1)
+env["social.conversation"].process_incoming(channel2, "ig_1234", "Hola, vi su Instagram")
+env.cr.commit()
+```
+
+Luego, desde la UI, abre cualquiera de las dos conversaciones y usa el botón
+**"Fusionar con otro canal"** en la cabecera para unirlas.
 
 ## 5. Detener / reiniciar
 

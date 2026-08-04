@@ -96,7 +96,7 @@ class SocialChannel(models.Model):
             "type": "ir.actions.act_window",
             "name": _("Conversaciones"),
             "res_model": "social.conversation",
-            "view_mode": "tree,form",
+            "view_mode": "list,form",
             "domain": [("channel_id", "=", self.id)],
         }
 

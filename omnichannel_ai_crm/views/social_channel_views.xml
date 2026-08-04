@@ -38,23 +38,23 @@
         </field>
     </record>
 
-    <record id="view_social_channel_tree" model="ir.ui.view">
-        <field name="name">social.channel.tree</field>
+    <record id="view_social_channel_list" model="ir.ui.view">
+        <field name="name">social.channel.list</field>
         <field name="model">social.channel</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="name"/>
                 <field name="channel_type"/>
                 <field name="ai_enabled"/>
                 <field name="conversation_count"/>
                 <field name="active"/>
-            </tree>
+            </list>
         </field>
     </record>
 
     <record id="action_social_channel" model="ir.actions.act_window">
         <field name="name">Canales</field>
         <field name="res_model">social.channel</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 </odoo>

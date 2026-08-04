@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_social_conversation_merge_wizard_form" model="ir.ui.view">
+        <field name="name">social.conversation.merge.wizard.form</field>
+        <field name="model">social.conversation.merge.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Fusionar conversaciones">
+                <field name="conversation_id" invisible="1"/>
+                <group>
+                    <field name="target_conversation_id" placeholder="Buscar por nombre, canal..."/>
+                </group>
+                <p class="text-muted">
+                    Ambas conversaciones quedarán ligadas al mismo contacto y a la misma
+                    oportunidad de CRM. Cada canal seguirá enviando y recibiendo mensajes
+                    por separado; la IA usará el historial de ambos canales al responder.
+                </p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Fusionar" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

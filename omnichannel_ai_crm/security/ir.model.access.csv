@@ -5,3 +5,5 @@ access_social_conversation_user,social.conversation.user,model_social_conversati
 access_social_conversation_manager,social.conversation.manager,model_social_conversation,group_omnichannel_manager,1,1,1,1
 access_social_message_user,social.message.user,model_social_message,group_omnichannel_user,1,1,1,0
 access_social_message_manager,social.message.manager,model_social_message,group_omnichannel_manager,1,1,1,1
+access_social_conversation_merge_wizard_user,social.conversation.merge.wizard.user,model_social_conversation_merge_wizard,group_omnichannel_user,1,1,1,1
+access_social_conversation_merge_wizard_manager,social.conversation.merge.wizard.manager,model_social_conversation_merge_wizard,group_omnichannel_manager,1,1,1,1
