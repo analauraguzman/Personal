@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_omnichannel_root" name="Omnicanal IA" sequence="25"/>
+    <menuitem id="menu_omnichannel_conversations" name="Conversaciones"
+              parent="menu_omnichannel_root" action="action_social_conversation" sequence="10"/>
+    <menuitem id="menu_omnichannel_channels" name="Canales"
+              parent="menu_omnichannel_root" action="action_social_channel" sequence="20"
+              groups="omnichannel_ai_crm.group_omnichannel_manager"/>
+</odoo>

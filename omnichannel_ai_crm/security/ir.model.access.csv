@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_social_channel_user,social.channel.user,model_social_channel,group_omnichannel_user,1,0,0,0
+access_social_channel_manager,social.channel.manager,model_social_channel,group_omnichannel_manager,1,1,1,1
+access_social_conversation_user,social.conversation.user,model_social_conversation,group_omnichannel_user,1,1,1,0
+access_social_conversation_manager,social.conversation.manager,model_social_conversation,group_omnichannel_manager,1,1,1,1
+access_social_message_user,social.message.user,model_social_message,group_omnichannel_user,1,1,1,0
+access_social_message_manager,social.message.manager,model_social_message,group_omnichannel_manager,1,1,1,1

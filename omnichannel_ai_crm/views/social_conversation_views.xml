@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_social_conversation_form" model="ir.ui.view">
+        <field name="name">social.conversation.form</field>
+        <field name="model">social.conversation</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="contact_name"/>
+                            <field name="external_user_id"/>
+                            <field name="channel_id"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="lead_id"/>
+                            <field name="last_message_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Mensajes">
+                            <field name="message_ids">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="create_date"/>
+                                    <field name="direction"/>
+                                    <field name="is_ai"/>
+                                    <field name="body"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_ids" invisible="1"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_social_conversation_tree" model="ir.ui.view">
+        <field name="name">social.conversation.tree</field>
+        <field name="model">social.conversation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="channel_type"/>
+                <field name="state"/>
+                <field name="last_message_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_social_conversation" model="ir.actions.act_window">
+        <field name="name">Conversaciones</field>
+        <field name="res_model">social.conversation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
